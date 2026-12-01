@@ -30,10 +30,10 @@ __tui_about() {
 	version="$(dpkg -s vicharak-config | grep -w "^Version:" | awk '{print $2}')"
 	if [ -z "$version" ]; then
 		msgbox "vicharak-config - Vicharak system setup utility
-Copyright $(date +%Y) Vicharak Computers LLP"
+Copyright $(date +%Y) Vicharak Computers Pvt Ltd"
 	else
 		msgbox "vicharak-config ($version) - Vicharak system setup utility
-Copyright $(date +%Y) Vicharak Computers LLP"
+Copyright $(date +%Y) Vicharak Computers Pvt Ltd"
 	fi
 }
 
