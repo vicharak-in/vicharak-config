@@ -1,5 +1,8 @@
 # shellcheck shell=bash
 
+# shellcheck source=src/usr/lib/vicharak-config/mod/hwid.sh
+source "/usr/lib/vicharak-config/mod/hwid.sh"
+
 __advanced_gpu_uninstall() {
 	echo "Uninstalling Rockchip Mali gpu..." 2>&1 | tee -a "test"
 	if yesno "Are you sure to uninstall Rockchip Mali gpu?"; then
@@ -39,6 +42,11 @@ __advanced_gpu_disable_opengl() {
 }
 
 __advanced_gpu() {
+	if ! __is_rockchip_board; then
+		msgbox "Mali GPU is not supported on this board."
+		return
+	fi
+
 	menu_init
 
 	if __is_installed libmali*; then

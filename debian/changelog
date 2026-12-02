@@ -1,3 +1,9 @@
+vicharak-config (0.2.10) jammy; urgency=medium
+
+  * feat : fate Rockchip specific features in non-rockchip boards
+
+ -- 092vk <vk092kumar@gmail.com>  Wed, 16 Dec 2026 12:16:48 +0530
+
 vicharak-config (0.2.00) jammy; urgency=medium
 
   * Add support for systemd-boot

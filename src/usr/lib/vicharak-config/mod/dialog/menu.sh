@@ -1,5 +1,8 @@
 # shellcheck shell=bash
 
+# shellcheck source=src/usr/lib/vicharak-config/mod/hwid.sh
+source "/usr/lib/vicharak-config/mod/hwid.sh"
+
 # shellcheck disable=SC2120
 menu_init() {
 	__parameter_count_check 0 "$@"
@@ -20,6 +23,17 @@ menu_add() {
 
 	VICHARAK_CONFIG_MENU+=("$((${#VICHARAK_CONFIG_MENU[@]} / 2))" "$item")
 	VICHARAK_CONFIG_MENU_CALLBACK+=("$callback")
+}
+
+menu_add_if_soc_vendor() {
+	__parameter_count_check 3 "$@"
+
+	local vendor="$1"
+	shift 1
+
+	if __is_soc_vendor "$vendor"; then
+		menu_add "$@"
+	fi
 }
 
 # shellcheck disable=SC2120

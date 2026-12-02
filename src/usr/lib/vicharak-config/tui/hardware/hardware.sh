@@ -215,11 +215,11 @@ __hardware() {
 	gpio_pin_count=$(__get_gpio_pin_count)
 
 	menu_init
-	menu_add __hardware_video "Video capture devices"
-	menu_add __hardware_gpio_leds "GPIO LEDs"
+	menu_add_if_soc_vendor rockchip __hardware_video "Video capture devices"
+	menu_add_if_soc_vendor rockchip __hardware_gpio_leds "GPIO LEDs"
 	menu_add __hardware_thermal "Thermal governor"
-	menu_add __hardware_dsi_mirror "Configure DSI display mirroring"
-	menu_add __hardware_gpio "${gpio_pin_count}-pin GPIO"
+	menu_add_if_soc_vendor rockchip __hardware_dsi_mirror "Configure DSI display mirroring"
+	menu_add_if_soc_vendor rockchip __hardware_gpio "${gpio_pin_count}-pin GPIO"
 	if $DEBUG; then
 		menu_add __hardware_rgb_leds "RGB LEDs"
 	fi

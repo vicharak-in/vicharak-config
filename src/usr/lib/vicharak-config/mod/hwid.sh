@@ -15,3 +15,13 @@ get_product_id() {
 		tr $"\0" $"\n" </proc/device-tree/compatible | head -n 1 | cut -d "," -f 2
 	fi
 }
+
+__is_soc_vendor() {
+	__parameter_count_check 1 "$@"
+	[[ "$(get_soc_vendor)" == "$1" ]]
+}
+
+#helper for Rockchip-only features
+__is_rockchip_board() {
+	__is_soc_vendor "rockchip"
+}

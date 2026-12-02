@@ -20,9 +20,9 @@ source "/usr/lib/vicharak-config/tui/advanced/backup/backup.sh"
 __advanced() {
 	menu_init
 	#menu_add __advanced_docker          "Docker"
-	menu_add __advanced_gpu "Mali GPU"
-	menu_add __advanced_display "Display Options"
-	menu_add __advanced_vncserver "VNC Server"
+	menu_add_if_soc_vendor rockchip __advanced_gpu "Mali GPU"
+	menu_add_if_soc_vendor rockchip __advanced_display "Display Options"
+	menu_add_if_soc_vendor rockchip __advanced_vncserver "VNC Server"
 	#menu_add __advanced_ssh             "SSH"
 	menu_add __advanced_usb "USB Advanced features"
 	menu_add __advanced_uboot "Boot Settings"
